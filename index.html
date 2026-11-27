@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northbrick Construction | Building work done properly</title>
+<meta name="description" content="Northbrick Construction: extensions, refurbishments and new builds. Fixed quotes, clear timelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== EDIT HERE: colours, fonts, images ===== */
+:root{
+  --ink:#1c252c;          /* dark steel */
+  --ink-2:#2b3640;
+  --concrete:#e6e5e0;     /* page background */
+  --concrete-2:#d6d4cd;
+  --paper:#f5f4f0;
+  --hazard:#f2b705;       /* accent */
+  --line:#b9b7ae;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  /* Replace with a real photo: --hero-img:url("images/hero.jpg"); */
+  --hero-img:none;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--concrete);color:var(--ink);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hazard);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.02;letter-spacing:.01em}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:.6em}
+h3{font-size:1.5rem;margin-bottom:.3em}
+p{max-width:62ch}
+
+/* Header */
+header{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-size:1.6rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;background:var(--hazard);display:inline-block;clip-path:polygon(0 100%,0 40%,50% 0,100% 40%,100% 100%)}
+nav{display:flex;gap:26px;font-size:.95rem}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--hazard);text-underline-offset:6px;text-decoration-thickness:2px}
+.btn{display:inline-block;background:var(--hazard);color:var(--ink);font-weight:600;text-decoration:none;padding:15px 28px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#ffc928}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink)}
+
+/* Hero */
+.hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;border-bottom:14px solid transparent;
+  border-image:repeating-linear-gradient(-45deg,var(--hazard) 0 18px,var(--ink) 18px 36px) 14}
+.hero::before{content:"";position:absolute;inset:0;background:var(--hero-img) center/cover;opacity:.35}
+.frame{position:absolute;right:-40px;top:0;height:100%;width:56%;opacity:.5}
+.hero .wrap{position:relative;padding-top:96px;padding-bottom:104px}
+.hero h1{font-size:clamp(3.2rem,9vw,7rem);max-width:11ch;text-transform:uppercase}
+.hero p{font-size:1.2rem;margin:28px 0 36px;color:#d9dcde}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Sections */
+section{padding:96px 0}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.about p+p{margin-top:1em}
+.photo{aspect-ratio:4/5;background:
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(28,37,44,.12) 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(28,37,44,.12) 39px 40px),var(--concrete-2);
+  background-size:auto;position:relative;display:grid;place-items:end start;padding:16px;font-size:.85rem;color:var(--ink-2);
+  background-image:var(--about-img,none),repeating-linear-gradient(0deg,transparent 0 39px,rgba(28,37,44,.12) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(28,37,44,.12) 39px 40px);
+  background-size:cover,auto,auto}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:2px solid var(--ink)}
+.facts div{padding:18px 16px 0 0}
+.facts b{display:block;font-family:var(--head);font-size:2.2rem;line-height:1}
+.facts span{font-size:.9rem;color:var(--ink-2)}
+
+.services{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.svc{padding:28px 0 32px;border-top:2px solid var(--ink)}
+.svc svg{width:36px;height:36px;margin-bottom:14px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:square}
+.svc p{font-size:.98rem;color:var(--ink-2)}
+
+.why{background:var(--ink);color:var(--paper)}
+.why h2{max-width:14ch}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin-top:48px}
+.reasons div{border-left:6px solid var(--hazard);padding-left:22px}
+.reasons p{color:#c9cfd3;font-size:.98rem}
+
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.details{margin-top:28px;display:grid;gap:14px}
+.details dt{font-weight:600;font-size:.9rem}
+.details dd{color:var(--ink-2)}
+form{background:var(--paper);padding:36px;border-top:8px solid var(--hazard);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:0;box-shadow:0 0 0 3px var(--hazard)}
+textarea{min-height:140px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+#status{font-weight:600;min-height:1.5em}
+footer{background:var(--ink);color:#aeb6bb;padding:28px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* One entrance only: hero headline */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}}
+}
+@media (max-width:860px){
+  nav{display:none}
+  .about,.contact,.reasons{grid-template-columns:1fr;gap:40px}
+  .grid{grid-template-columns:1fr 1fr}
+  .frame{width:100%;opacity:.25}
+  .photo{aspect-ratio:16/10}
+  section{padding:72px 0}
+}
+@media (max-width:560px){
+  .grid,.row,.facts{grid-template-columns:1fr}
+  form{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i></i>Northbrick</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact" style="padding:10px 18px">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <svg class="frame" viewBox="0 0 600 700" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none" stroke="#f2b705" stroke-width="1.5">
+    <path d="M60 700V120M240 700V60M420 700V120M600 700V60"/>
+    <path d="M60 520H600M60 340H600M60 160H600"/>
+    <path d="M60 520L240 340M240 520L420 340M420 520L600 340M60 340L240 160M240 340L420 160M420 340L600 160" stroke-opacity=".5"/>
+  </svg>
+  <div class="wrap">
+    <h1>We build what you've drawn.</h1>
+    <p>Extensions, refurbishments and new builds across the region. Fixed quotes, a named site manager and a start date we keep.</p>
+    <div class="acts">
+      <a class="btn" href="#contact">Request a quote</a>
+      <a class="btn ghost" href="#services">See our services</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>A local builder, not a faceless contractor</h2>
+      <p>Northbrick Construction is a family-run team of builders, carpenters and site managers. We take on a limited number of projects at a time so that the people who quote your job are the people who build it.</p>
+      <p>From a kitchen extension to a full commercial fit-out, we agree the scope, price and programme in writing before work starts, and we tell you early if anything changes.</p>
+      <div class="facts">
+        <div><b>18</b><span>years trading</span></div>
+        <div><b>240+</b><span>projects completed</span></div>
+        <div><b>£5m</b><span>public liability cover</span></div>
+      </div>
+    </div>
+    <!-- Replace with a real photo: set --about-img:url("images/about.jpg") in :root -->
+    <div class="photo" role="img" aria-label="Our team on site">Photo: team on site</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="wrap">
+    <h2>What we build</h2>
+    <div class="grid">
+      <div class="svc">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 32V14l14-10 14 10v18zM14 32V20h8v12"/></svg>
+        <h3>New builds</h3><p>Houses and small developments, from groundworks to handover.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 32h28M8 32V16h20v16M28 16l4-4v-6h-8M12 22h6"/></svg>
+        <h3>Extensions</h3><p>Single and double storey, loft conversions and garden rooms.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 30l14-14M24 6l6 6-4 4-6-6zM6 30l-2 2"/></svg>
+        <h3>Refurbishment</h3><p>Full strip-outs, structural alterations, kitchens and bathrooms.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 32V8h16v24M20 14h12v18M9 14h6M9 20h6M9 26h6"/></svg>
+        <h3>Commercial fit-out</h3><p>Shops, offices and restaurants delivered around your trading hours.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 28h28M8 28V10l10 6 10-6v18"/></svg>
+        <h3>Roofing and structure</h3><p>Re-roofs, steelwork, underpinning and repairs.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 6h24v24H6zM6 18h24M18 6v24"/></svg>
+        <h3>Project management</h3><p>Planning, permits and trades coordinated by one point of contact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why">
+  <div class="wrap">
+    <h2>Why clients hire us again</h2>
+    <div class="reasons">
+      <div><h3>Fixed, itemised quotes</h3><p>You see where every pound goes. No vague allowances that grow later.</p></div>
+      <div><h3>One site manager, start to finish</h3><p>You have a direct number for the person running your job, not a call centre.</p></div>
+      <div><h3>Dates we keep</h3><p>We give a realistic programme and send a weekly update with photos.</p></div>
+      <div><h3>Insured and certified</h3><p>Fully insured, CSCS-carded crews and a 10-year structural warranty on new builds.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Tell us about your project</h2>
+      <p>Send a few details and we'll reply within one working day to arrange a site visit.</p>
+      <dl class="details">
+        <div><dt>Phone</dt><dd><a href="tel:+440000000000">+44 0000 000000</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd></div>
+        <div><dt>Office</dt><dd>12 Example Street, City, AB1 2CD</dd></div>
+        <div><dt>Hours</dt><dd>Mon to Fri, 7:30 to 17:30</dd></div>
+      </dl>
+    </div>
+
+    <!-- Get a free access key at web3forms.com and paste it below -->
+    <form id="f" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New enquiry from website">
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Type of project
+        <select name="project">
+          <option>New build</option><option>Extension</option><option>Refurbishment</option>
+          <option>Commercial fit-out</option><option>Roofing or structural</option><option>Something else</option>
+        </select>
+      </label>
+      <label>Project details<textarea name="message" required placeholder="Location, size, and when you'd like to start"></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Northbrick Construction Ltd. Company no. 00000000</span>
+    <span>Website coming soon in full.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+var f=document.getElementById('f'),s=document.getElementById('status');
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  s.textContent='Sending...';
+  fetch(f.action,{method:'POST',body:new FormData(f)})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(d.success){s.textContent='Thank you. We will reply within one working day.';f.reset()}
+      else{s.textContent='Could not send. Please email us directly.'}
+    })
+    .catch(function(){s.textContent='Could not send. Please email us directly.'});
+});
+</script>
+</body>
+</html>
